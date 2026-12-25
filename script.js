@@ -214,7 +214,7 @@
         },
       ],
       tools: ['YOLO (Edge AI)', 'IR Night Vision', 'Acoustic Detection', 'Edge Computing', 'Solar Power', 'WiFi Alerts'],
-      repo: '',
+      repo: 'https://github.com/cielo019/EurekaWave',
     },
 
     solarsense: {
@@ -809,10 +809,6 @@
       const filter = btn.dataset.filter;
       filterButtons.forEach((b) => b.classList.toggle('active', b === btn));
 
-      document.querySelectorAll('.project-external-link').forEach((link) => {
-        link.addEventListener('click', (event) => event.stopPropagation());
-      });
-
       projectCards.forEach((card) => {
         const tags = (card.dataset.tags || '').split(' ');
         const match = filter === 'all' || tags.includes(filter);
@@ -915,6 +911,10 @@
       lastFocusedEl.focus();
     }
   }
+
+  document.querySelectorAll('.project-external-link').forEach((link) => {
+    link.addEventListener('click', (event) => event.stopPropagation());
+  });
 
   projectCards.forEach((card) => {
     const id = card.dataset.project;
