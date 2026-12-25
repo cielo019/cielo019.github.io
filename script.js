@@ -107,7 +107,7 @@
         'LOF',
         'One-Class SVM',
       ],
-      repo: '',
+      repo: 'https://github.com/cielo019/Anomaly-detection-project',
     },
 
     'mri-gan': {
@@ -126,7 +126,7 @@
         },
       ],
       tools: ['Python', 'TensorFlow', 'Keras', 'GANs', 'OpenCV', 'NumPy', 'DICOM', 'Scikit-learn', 'Matplotlib'],
-      repo: '',
+      repo: 'https://github.com/JASUthpala/Motion-Artifact-Reduction-in-Abdominal-MRIs',
     },
 
     netpulse: {
@@ -154,7 +154,13 @@
         'Real-Time Dashboard',
         'Rule-Based IDS',
       ],
-      repo: '',
+      repo: 'https://github.com/cielo019/Network-Traffic-Analysis-and-Visualization',
+      links: [
+        {
+          label: 'Network Labs',
+          url: 'https://github.com/cielo019/Network-labs',
+        },
+      ],
     },
 
     roadeye: {
@@ -188,7 +194,13 @@
         'Voice Commands',
         'Spotify Integration',
       ],
-      repo: '',
+      repo: 'https://github.com/cepdnaclk/e21-3yp-RoadEye',
+      links: [
+        {
+          label: 'RoadEye Smart Helmet',
+          url: 'https://n-s-wickramanayaka.github.io/RoadEye-Website/',
+        },
+      ],
     },
 
     'eco-guard': {
@@ -252,7 +264,7 @@
         },
       ],
       tools: ['React + Vite', 'Node.js', 'Express API', 'Vercel Serverless', 'Supabase PostgreSQL', 'Cookie State'],
-      repo: 'https://github.com/its-thakshila/Task03_SingleEventDetails.git',
+      repo: 'https://github.com/its-thakshila/Task03_SingleEventDetails',
     },
 
     'line-follower': {
@@ -270,7 +282,7 @@
         },
       ],
       tools: ['Arduino', 'IR Sensors', 'Speed Control', 'Hardware Calibration', 'Robotics'],
-      repo: 'https://github.com/cielo019/Line-Following-Robot.git',
+      repo: 'https://github.com/cielo019/Line-Following-Robot',
     },
 
     'rpsls-arduino': {
@@ -296,7 +308,7 @@
         },
       ],
       tools: ['Arduino', 'Python', 'PyFirmata', 'Kivy UI', 'Tinkercad', 'Binary LED Encoding', 'Buzzer Melodies'],
-      repo: 'https://github.com/cielo019/Paper-Scissor-Rock-Game.git',
+      repo: 'https://github.com/cielo019/Paper-Scissor-Rock-Game',
     },
   };
 
@@ -803,6 +815,10 @@
       const filter = btn.dataset.filter;
       filterButtons.forEach((b) => b.classList.toggle('active', b === btn));
 
+      document.querySelectorAll('.project-external-link').forEach((link) => {
+        link.addEventListener('click', (event) => event.stopPropagation());
+      });
+
       projectCards.forEach((card) => {
         const tags = (card.dataset.tags || '').split(' ');
         const match = filter === 'all' || tags.includes(filter);
@@ -868,12 +884,20 @@
     modalSections.innerHTML = sectionsHtml + toolsHtml;
 
     const subject = encodeURIComponent(`Project Inquiry: ${data.title}`);
-    const repoBtn = data.repo
-      ? `<a class="btn btn-primary" href="${data.repo}" target="_blank" rel="noopener noreferrer">View Repository</a>`
-      : `<a class="btn btn-primary" href="mailto:${PROFILE_LINKS.email}?subject=${subject}">Discuss This Project</a>`;
+    const projectLinkButtons = [
+      data.repo
+        ? `<a class="btn btn-primary" href="${data.repo}" target="_blank" rel="noopener noreferrer">View Repository</a>`
+        : '',
+      ...(data.links || []).map(
+        (link) =>
+          `<a class="btn btn-primary" href="${link.url}" target="_blank" rel="noopener noreferrer">${link.label}</a>`
+      ),
+    ].join('');
+    const discussBtn = `<a class="btn btn-ghost" href="mailto:${PROFILE_LINKS.email}?subject=${subject}">Discuss This Project</a>`;
 
     modalActions.innerHTML = `
-      ${repoBtn}
+      ${projectLinkButtons}
+      ${discussBtn}
       <button class="btn btn-ghost" type="button" id="modal-close-secondary">Close</button>
     `;
 

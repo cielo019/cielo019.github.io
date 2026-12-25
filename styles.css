@@ -1252,6 +1252,27 @@ button {
   color: var(--gold-bright);
 }
 
+.project-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.project-footer-links a {
+  color: var(--gold-bright);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.project-footer-links a:hover {
+  color: var(--text-primary);
+}
+
 .circle-arrow {
   width: 38px;
   height: 38px;
