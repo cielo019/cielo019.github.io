@@ -1273,6 +1273,17 @@ button {
   color: var(--text-primary);
 }
 
+.lab-entry a {
+  color: var(--gold-bright);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.lab-entry a:hover {
+  color: var(--text-primary);
+}
+
 .circle-arrow {
   width: 38px;
   height: 38px;

@@ -155,12 +155,6 @@
         'Rule-Based IDS',
       ],
       repo: 'https://github.com/cielo019/Network-Traffic-Analysis-and-Visualization',
-      links: [
-        {
-          label: 'Network Labs',
-          url: 'https://github.com/cielo019/Network-labs',
-        },
-      ],
     },
 
     roadeye: {
