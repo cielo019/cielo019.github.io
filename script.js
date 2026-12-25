@@ -205,7 +205,7 @@
 
     'eco-guard': {
       badges: ['Top 8 Finalist', 'SLT Technovation 2025'],
-      title: 'Smart Eco-Guard — Human-Elephant Conflict Mitigation',
+      title: 'Tower Project — Human-Elephant Conflict Mitigation',
       overview:
         'An innovative off-grid wildlife protection system developed by Team EurekaWave (Kanchana Bandara, Eashan Sithum, Sandali Uthpala, Shanan Adams & Hirushi Adikari) for the University of Peradeniya, selected as a Top 8 Finalist out of 70+ teams at the SLT Technovation Challenge 2025.',
       sections: [
