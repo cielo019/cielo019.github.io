@@ -6,8 +6,8 @@
      Paste your exact GitHub and LinkedIn URLs below!
      ========================================================= */
   const PROFILE_LINKS = {
-    github: '', // e.g. 'https://github.com/your-username'
-    linkedin: '', // e.g. 'https://www.linkedin.com/in/your-handle'
+    github: 'https://github.com/cielo019', // e.g. 'https://github.com/your-username'
+    linkedin: 'https://www.linkedin.com/in/hirushi-adikari', // e.g. 'https://www.linkedin.com/in/your-handle'
     email: 'hsadikari2021@gmail.com',
   };
 
