@@ -29,6 +29,7 @@
         <a href="#roles" class="nav-link">Focus</a>
         <a href="#projects" class="nav-link">Projects</a>
         <a href="#skills" class="nav-link">Skills</a>
+        <a href="#certifications" class="nav-link">Certs</a>
         <a href="#experience" class="nav-link">Experience</a>
         <a href="#recognition" class="nav-link">Awards</a>
       </nav>
@@ -55,6 +56,7 @@
     <a href="#roles">Target Roles</a>
     <a href="#projects">Projects</a>
     <a href="#skills">Skills &amp; Labs</a>
+    <a href="#certifications">Certifications</a>
     <a href="#experience">Experience</a>
     <a href="#recognition">Awards &amp; Leadership</a>
     <a href="#contact">Contact</a>
@@ -1088,6 +1090,115 @@
         </div>
       </section>
 
+      <!-- Interactive Licenses & Certifications -->
+      <section class="section" id="certifications" aria-labelledby="certifications-heading">
+        <div class="container">
+          <div class="section-header reveal">
+            <div>
+              <div class="section-eyebrow">Licenses &amp; Certifications</div>
+              <h2 class="section-title" id="certifications-heading">Verified credentials &amp;<br><em>continuous learning.</em></h2>
+            </div>
+            <p class="section-desc">
+              Synced directly from my LinkedIn profile — filter by domain, skill, or keyword, toggle between card grid and yearly timeline, and inspect or verify any credential.
+            </p>
+          </div>
+
+          <!-- Dynamic Certification Summary Telemetry Strip -->
+          <div class="cert-stats-grid reveal" id="cert-stats" aria-label="Certification Summary">
+            <div class="cert-stat-card">
+              <span class="cert-stat-value" id="cert-stat-total">14</span>
+              <span class="cert-stat-label">Verified Credentials</span>
+            </div>
+            <div class="cert-stat-card">
+              <span class="cert-stat-value" id="cert-stat-skills">—</span>
+              <span class="cert-stat-label">Distinct Skills</span>
+            </div>
+            <div class="cert-stat-card">
+              <span class="cert-stat-value" id="cert-stat-issuers">—</span>
+              <span class="cert-stat-label">Issuing Organizations</span>
+            </div>
+            <div class="cert-stat-card">
+              <span class="cert-stat-value" id="cert-stat-span">2023–2026</span>
+              <span class="cert-stat-label">Credential Timeline</span>
+            </div>
+          </div>
+
+          <!-- Interactive Toolbar: Categories, Search, View & Sort -->
+          <div class="cert-controls reveal">
+            <div class="cert-controls-top">
+              <div class="cert-filter-bar" id="cert-category-filters" role="group" aria-label="Filter certifications by domain"></div>
+
+              <div class="cert-utility-group">
+                <label class="cert-search-box" aria-label="Search certifications">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>
+                  </svg>
+                  <input type="search" id="cert-search" placeholder="Search title, issuer, skill…" autocomplete="off" spellcheck="false">
+                  <button type="button" class="cert-search-clear" id="cert-search-clear" aria-label="Clear search" hidden>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+                  </button>
+                </label>
+
+                <button type="button" class="cert-tool-btn" id="cert-sort-toggle" aria-label="Toggle sort order" title="Toggle newest / oldest">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 4v16M7 20l-3-3M7 20l3-3M17 20V4M17 4l-3 3M17 4l3 3"/>
+                  </svg>
+                  <span id="cert-sort-label">Newest</span>
+                </button>
+
+                <div class="cert-view-toggle" id="cert-view-toggle" role="group" aria-label="Switch certification layout">
+                  <button type="button" class="cert-view-btn active" data-view="grid" aria-pressed="true" title="Card grid view">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>
+                    </svg>
+                    <span>Grid</span>
+                  </button>
+                  <button type="button" class="cert-view-btn" data-view="timeline" aria-pressed="false" title="Yearly timeline view">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M6 4v16"/><circle cx="6" cy="7" r="2"/><circle cx="6" cy="17" r="2"/><path d="M11 7h9M11 12h6M11 17h9"/>
+                    </svg>
+                    <span>Timeline</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="cert-skills-strip">
+              <span class="cert-skills-label">Filter by Skill:</span>
+              <div class="cert-skill-pills" id="cert-skill-filters" role="group" aria-label="Filter certifications by skill"></div>
+            </div>
+          </div>
+
+          <!-- Active Results Meta -->
+          <div class="cert-results-bar reveal">
+            <span class="cert-results-count" id="cert-results-count" aria-live="polite">Showing 14 of 14 certifications</span>
+            <button type="button" class="cert-reset-btn" id="cert-reset-filters" hidden>Reset all filters</button>
+          </div>
+
+          <!-- Dynamic Grid / Timeline Render Target -->
+          <div class="cert-container reveal" id="cert-container" data-view="grid"></div>
+
+          <!-- LinkedIn Full Certifications Callout -->
+          <div class="cert-linkedin-banner reveal">
+            <div class="cert-linkedin-copy">
+              <div class="cert-linkedin-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/></svg>
+              </div>
+              <div>
+                <strong>Full Credential Record on LinkedIn</strong>
+                <p>View live updates, newly earned licenses, and issuer verification links directly on my LinkedIn profile.</p>
+              </div>
+            </div>
+            <a href="https://www.linkedin.com/in/hirushi-adikari/details/certifications/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+              View All on LinkedIn
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17L17 7M7 7h10v10"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </section>
+
       <!-- Work Experience & Engineering Methodology -->
       <section class="section" id="experience">
         <div class="container">
@@ -1440,6 +1551,26 @@
       <p class="modal-overview" id="modal-overview"></p>
       <div id="modal-sections"></div>
       <div class="modal-actions" id="modal-actions"></div>
+    </div>
+  </div>
+
+  <!-- Certification Detail Modal -->
+  <div class="modal-backdrop" id="cert-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="cert-modal-title">
+    <div class="modal-panel cert-modal-panel">
+      <button class="modal-close" id="cert-modal-close" type="button" aria-label="Close certification details">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+      <div class="cert-modal-head">
+        <div class="cert-issuer-mark cert-issuer-mark--lg" id="cert-modal-mark" aria-hidden="true"></div>
+        <div>
+          <div class="modal-meta" id="cert-modal-meta" style="margin-bottom: 8px;"></div>
+          <h3 class="modal-title" id="cert-modal-title" style="padding-right: 40px; margin-bottom: 6px;"></h3>
+          <div class="cert-modal-issuer" id="cert-modal-issuer"></div>
+        </div>
+      </div>
+      <div class="cert-modal-facts" id="cert-modal-facts"></div>
+      <div id="cert-modal-body"></div>
+      <div class="modal-actions" id="cert-modal-actions"></div>
     </div>
   </div>
 

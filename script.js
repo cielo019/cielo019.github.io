@@ -8,8 +8,233 @@
   const PROFILE_LINKS = {
     github: 'https://github.com/cielo019', // e.g. 'https://github.com/your-username'
     linkedin: 'https://www.linkedin.com/in/hirushi-adikari', // e.g. 'https://www.linkedin.com/in/your-handle'
+    linkedinCertifications: 'https://www.linkedin.com/in/hirushi-adikari/details/certifications/',
     email: 'hsadikari2021@gmail.com',
   };
+
+  /* =========================================================
+     Licenses & Certifications Data (synced from LinkedIn)
+     ========================================================= */
+  const CERT_CATEGORIES = [
+    { id: 'all', label: 'All' },
+    { id: 'security', label: 'Security & Network' },
+    { id: 'aiml', label: 'AI / ML & Data' },
+    { id: 'programming', label: 'Programming' },
+    { id: 'foundations', label: 'Math & Web' },
+  ];
+
+  const CERTIFICATIONS_DATA = [
+    {
+      id: 'google-play-it-safe',
+      title: 'Play It Safe: Manage Security Risks',
+      issuer: 'Google',
+      issuerMark: 'GOOG',
+      tone: 'telemetry',
+      platform: 'Coursera',
+      date: 'Dec 2026',
+      sortKey: '2026-12',
+      year: 2026,
+      categories: ['security'],
+      skills: ['Cybersecurity'],
+      credentialUrl: 'https://coursera.org/share/44caece43fb8ada263b2530b8ad275ee',
+      refId: '',
+    },
+    {
+      id: 'google-foundation-cybersecurity',
+      title: 'Foundation of Cybersecurity',
+      issuer: 'Google',
+      issuerMark: 'GOOG',
+      tone: 'telemetry',
+      platform: 'Coursera',
+      date: 'Oct 2026',
+      sortKey: '2026-10',
+      year: 2026,
+      categories: ['security'],
+      skills: ['Cybersecurity', 'Computer Networking', 'Python (Programming Language)', 'SQL', 'Linux'],
+      credentialUrl: 'https://coursera.org/share/615c6b84b62f09b5b484db11536faa52',
+      refId: '',
+    },
+    {
+      id: 'simplilearn-intro-networking',
+      title: 'Introduction to the Computer Networking',
+      issuer: 'Simplilearn',
+      issuerMark: 'SL',
+      tone: 'telemetry',
+      platform: 'Simplilearn',
+      date: 'Nov 2024',
+      sortKey: '2024-11-2',
+      year: 2024,
+      categories: ['security'],
+      skills: ['Computer Networking'],
+      credentialUrl: 'https://simpli-web.app.link/e/0kppKj4XxOb',
+      refId: '',
+    },
+    {
+      id: 'simplilearn-c-programming',
+      title: 'Kick start your programming career with C',
+      issuer: 'Simplilearn',
+      issuerMark: 'SL',
+      tone: 'gold',
+      platform: 'Simplilearn',
+      date: 'Nov 2024',
+      sortKey: '2024-11-1',
+      year: 2024,
+      categories: ['programming'],
+      skills: ['Programming'],
+      credentialUrl: 'https://simpli-web.app.link/e/nNtqnuTXuOb',
+      refId: '',
+    },
+    {
+      id: 'learnkarts-ethical-hacking',
+      title: 'Ethical Hacking Fundamentals',
+      issuer: 'LearnKartS',
+      issuerMark: 'LK',
+      tone: 'telemetry',
+      platform: 'Coursera',
+      date: 'Sep 2024',
+      sortKey: '2024-09',
+      year: 2024,
+      categories: ['security'],
+      skills: ['Ethical Hacking', 'Cybersecurity'],
+      credentialUrl: 'https://coursera.org/share/87e94a0fba284f02c05d345211c0272d',
+      refId: '',
+    },
+    {
+      id: 'hackerrank-ps-intermediate',
+      title: 'Problem Solving (Intermediate)',
+      issuer: 'HackerRank',
+      issuerMark: 'HR',
+      tone: 'gold',
+      platform: 'HackerRank',
+      date: 'May 2024',
+      sortKey: '2024-05',
+      year: 2024,
+      categories: ['programming'],
+      skills: ['Problem Solving', 'Programming'],
+      credentialUrl: 'https://www.hackerrank.com/certificates/iframe/62d0b5217bbd',
+      refId: '62d0b5217bbd',
+    },
+    {
+      id: 'sololearn-intro-python',
+      title: 'Introduction to Python',
+      issuer: 'Sololearn',
+      issuerMark: 'SOL',
+      tone: 'gold',
+      platform: 'Sololearn',
+      date: 'Mar 2024',
+      sortKey: '2024-03',
+      year: 2024,
+      categories: ['programming'],
+      skills: ['Programming'],
+      credentialUrl: 'https://www.sololearn.com/certificates/CC-QM7MYRRA',
+      refId: 'CC-QM7MYRRA',
+    },
+    {
+      id: 'jhu-linear-algebra',
+      title: 'Linear Algebra: Linear Systems and Matrix Equations',
+      issuer: 'The Johns Hopkins University',
+      issuerMark: 'JHU',
+      tone: 'gold',
+      platform: 'Coursera',
+      date: 'Jan 2024',
+      sortKey: '2024-01-2',
+      year: 2024,
+      categories: ['foundations'],
+      skills: ['Mathematics'],
+      credentialUrl: 'https://coursera.org/share/99ff3e0d6a1963bd055b30e6da77f5a8',
+      refId: '',
+    },
+    {
+      id: 'coursera-wordpress',
+      title: 'Create a Website Using WordPress: Free Hosting & Sub-domain',
+      issuer: 'Coursera',
+      issuerMark: 'CS',
+      tone: 'gold',
+      platform: 'Coursera',
+      date: 'Jan 2024',
+      sortKey: '2024-01-1',
+      year: 2024,
+      categories: ['foundations'],
+      skills: ['WordPress', 'Web Development'],
+      credentialUrl: 'https://coursera.org/share/ddb6a719f9b14ce4d3df4a36a984f735',
+      refId: '',
+    },
+    {
+      id: 'coursera-azure-ml',
+      title: 'Machine Learning Pipelines with Azure ML Studio',
+      issuer: 'Coursera',
+      issuerMark: 'AZ',
+      tone: 'telemetry',
+      platform: 'Coursera',
+      date: 'Dec 2023',
+      sortKey: '2023-12-3',
+      year: 2023,
+      categories: ['aiml'],
+      skills: ['Data Analysis', 'Binary Classification', 'Machine Learning', 'Data Science'],
+      credentialUrl: 'https://coursera.org/share/b541d0cff3f3f25c772cc8bee347e795',
+      refId: '',
+    },
+    {
+      id: 'ibm-python-ds-ai',
+      title: 'Python for Data Science, AI & Development',
+      issuer: 'IBM',
+      issuerMark: 'IBM',
+      tone: 'telemetry',
+      platform: 'Coursera',
+      date: 'Dec 2023',
+      sortKey: '2023-12-2',
+      year: 2023,
+      categories: ['aiml', 'programming'],
+      skills: ['Data Analysis', 'Programming', 'Artificial Intelligence (AI)'],
+      credentialUrl: 'https://coursera.org/share/240ae62134af26e3061f882514f5efd5',
+      refId: '',
+    },
+    {
+      id: 'hackerrank-ps-basic',
+      title: 'Problem Solving (Basic)',
+      issuer: 'HackerRank',
+      issuerMark: 'HR',
+      tone: 'gold',
+      platform: 'HackerRank',
+      date: 'Dec 2023',
+      sortKey: '2023-12-1',
+      year: 2023,
+      categories: ['programming'],
+      skills: ['Programming', 'Problem Solving'],
+      credentialUrl: 'https://www.hackerrank.com/certificates/1aa2a231fc06',
+      refId: '1aa2a231fc06',
+    },
+    {
+      id: 'mathworks-matlab-onramp',
+      title: 'MATLAB Onramp',
+      issuer: 'MathWorks',
+      issuerMark: 'MW',
+      tone: 'gold',
+      platform: 'MathWorks',
+      date: 'Jun 2023',
+      sortKey: '2023-06-2',
+      year: 2023,
+      categories: ['foundations'],
+      skills: ['Mathematics'],
+      credentialUrl: 'https://matlabacademy.mathworks.com/progress/share/certificate.html?id=bb3d1f70-0a62-4869-b949-6a0ec1806a8b',
+      refId: 'bb3d1f70-0a62-4869-b949-6a0ec1806a8b',
+    },
+    {
+      id: 'parsons-artificial-creativity',
+      title: 'Artificial Creativity',
+      issuer: 'Parsons School of Design - The New School',
+      issuerMark: 'PD',
+      tone: 'gold',
+      platform: 'Coursera',
+      date: 'Jun 2023',
+      sortKey: '2023-06-1',
+      year: 2023,
+      categories: ['aiml'],
+      skills: ['Machine Learning', 'Computational Creativity', 'Design Thinking', 'Artificial Intelligence (AI)'],
+      credentialUrl: 'https://coursera.org/share/a8ec95785fc8d8bc98b4bef382db77db',
+      refId: '',
+    },
+  ];
 
   /* Wire every LinkedIn & GitHub link across Hero, Contact & Footer */
   function wireProfileLinks() {
@@ -976,4 +1201,540 @@
 
   /* Initialize profile links after toast helper is ready */
   wireProfileLinks();
+
+  /* =========================================================
+     Interactive Licenses & Certifications Controller
+     ========================================================= */
+  (function initCertifications() {
+    const container = document.getElementById('cert-container');
+    const categoryBar = document.getElementById('cert-category-filters');
+    const skillBar = document.getElementById('cert-skill-filters');
+    const searchInput = document.getElementById('cert-search');
+    const searchClear = document.getElementById('cert-search-clear');
+    const sortToggle = document.getElementById('cert-sort-toggle');
+    const sortLabel = document.getElementById('cert-sort-label');
+    const viewButtons = document.querySelectorAll('.cert-view-btn');
+    const resultsCount = document.getElementById('cert-results-count');
+    const resetBtn = document.getElementById('cert-reset-filters');
+
+    const statTotal = document.getElementById('cert-stat-total');
+    const statSkills = document.getElementById('cert-stat-skills');
+    const statIssuers = document.getElementById('cert-stat-issuers');
+    const statSpan = document.getElementById('cert-stat-span');
+
+    const certModal = document.getElementById('cert-modal');
+    const certModalClose = document.getElementById('cert-modal-close');
+    const certModalMark = document.getElementById('cert-modal-mark');
+    const certModalMeta = document.getElementById('cert-modal-meta');
+    const certModalTitle = document.getElementById('cert-modal-title');
+    const certModalIssuer = document.getElementById('cert-modal-issuer');
+    const certModalFacts = document.getElementById('cert-modal-facts');
+    const certModalBody = document.getElementById('cert-modal-body');
+    const certModalActions = document.getElementById('cert-modal-actions');
+
+    if (!container) return;
+
+    const escapeHtml = (value) =>
+      String(value)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+
+    const categoryLabelMap = Object.fromEntries(CERT_CATEGORIES.map((c) => [c.id, c.label]));
+    const state = {
+      category: 'all',
+      skill: null,
+      query: '',
+      sort: 'newest',
+      view: 'grid',
+    };
+
+    let certLastFocus = null;
+
+    /* Compute summary metrics dynamically */
+    const skillCounts = new Map();
+    const issuerSet = new Set();
+    let minYear = Infinity;
+    let maxYear = -Infinity;
+
+    CERTIFICATIONS_DATA.forEach((cert) => {
+      issuerSet.add(cert.issuer);
+      if (cert.year < minYear) minYear = cert.year;
+      if (cert.year > maxYear) maxYear = cert.year;
+      cert.skills.forEach((s) => {
+        skillCounts.set(s, (skillCounts.get(s) || 0) + 1);
+      });
+    });
+
+    if (statTotal) statTotal.textContent = String(CERTIFICATIONS_DATA.length);
+    if (statSkills) statSkills.textContent = String(skillCounts.size);
+    if (statIssuers) statIssuers.textContent = String(issuerSet.size);
+    if (statSpan) statSpan.textContent = minYear === maxYear ? String(minYear) : `${minYear}–${maxYear}`;
+
+    /* Render category filter pills with exact live counts */
+    if (categoryBar) {
+      categoryBar.innerHTML = CERT_CATEGORIES.map((cat) => {
+        const count =
+          cat.id === 'all'
+            ? CERTIFICATIONS_DATA.length
+            : CERTIFICATIONS_DATA.filter((c) => c.categories.includes(cat.id)).length;
+        return `<button class="filter-btn${cat.id === state.category ? ' active' : ''}" type="button" data-cert-cat="${escapeHtml(cat.id)}">${escapeHtml(cat.label)}<span class="cert-filter-count">${count}</span></button>`;
+      }).join('');
+
+      categoryBar.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-cert-cat]');
+        if (!btn) return;
+        state.category = btn.dataset.certCat;
+        categoryBar.querySelectorAll('[data-cert-cat]').forEach((b) => {
+          b.classList.toggle('active', b === btn);
+        });
+        render();
+      });
+    }
+
+    /* Render sorted skill filter pills */
+    const sortedSkills = Array.from(skillCounts.entries()).sort(
+      (a, b) => b[1] - a[1] || a[0].localeCompare(b[0])
+    );
+
+    function syncSkillPillState() {
+      if (!skillBar) return;
+      skillBar.querySelectorAll('[data-cert-skill]').forEach((btn) => {
+        const isActive = state.skill === btn.dataset.certSkill;
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-pressed', String(isActive));
+      });
+    }
+
+    if (skillBar) {
+      skillBar.innerHTML = sortedSkills
+        .map(
+          ([skill, count]) =>
+            `<button type="button" class="cert-skill-pill" data-cert-skill="${escapeHtml(skill)}" aria-pressed="false">${escapeHtml(skill)}<span class="n">${count}</span></button>`
+        )
+        .join('');
+
+      skillBar.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-cert-skill]');
+        if (!btn) return;
+        const skill = btn.dataset.certSkill;
+        state.skill = state.skill === skill ? null : skill;
+        syncSkillPillState();
+        render();
+      });
+    }
+
+    function getFilteredCerts() {
+      const q = state.query.trim().toLowerCase();
+      return CERTIFICATIONS_DATA.filter((cert) => {
+        if (state.category !== 'all' && !cert.categories.includes(state.category)) {
+          return false;
+        }
+        if (state.skill && !cert.skills.includes(state.skill)) {
+          return false;
+        }
+        if (q) {
+          const hay = [
+            cert.title,
+            cert.issuer,
+            cert.platform,
+            cert.date,
+            cert.refId,
+            ...cert.skills,
+            ...cert.categories.map((id) => categoryLabelMap[id] || id),
+          ]
+            .join(' ')
+            .toLowerCase();
+          return hay.includes(q);
+        }
+        return true;
+      }).sort((a, b) =>
+        state.sort === 'newest'
+          ? b.sortKey.localeCompare(a.sortKey)
+          : a.sortKey.localeCompare(b.sortKey)
+      );
+    }
+
+    function buildSkillChips(skills) {
+      return skills
+        .map((skill) => {
+          const matched = state.skill === skill ? ' is-matched' : '';
+          return `<button type="button" class="cert-skill-tag${matched}" data-card-skill="${escapeHtml(skill)}" title="Filter by ${escapeHtml(skill)}">${escapeHtml(skill)}</button>`;
+        })
+        .join('');
+    }
+
+    function buildVerifyIcon() {
+      return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>`;
+    }
+
+    function buildGridCard(cert, index) {
+      const primaryCat = cert.categories[0];
+      const badgeClass = cert.tone === 'telemetry' ? 'status-badge telemetry' : 'status-badge';
+      const viaHtml =
+        cert.platform && cert.platform.toLowerCase() !== cert.issuer.toLowerCase()
+          ? ` <span class="cert-issuer-via">· via ${escapeHtml(cert.platform)}</span>`
+          : '';
+      const delay = Math.min(index * 45, 360);
+
+      return `
+        <article class="cert-card" data-cert-id="${escapeHtml(cert.id)}" tabindex="0" role="button" aria-label="Inspect certification: ${escapeHtml(cert.title)}" style="--cert-delay: ${delay}ms;">
+          <div class="cert-card-top">
+            <div class="cert-issuer-mark" data-tone="${escapeHtml(cert.tone)}" aria-hidden="true">${escapeHtml(cert.issuerMark)}</div>
+            <div class="cert-top-meta">
+              <span class="${badgeClass}">${escapeHtml(categoryLabelMap[primaryCat] || primaryCat)}</span>
+              <span class="cert-date-pill">${escapeHtml(cert.date)}</span>
+            </div>
+          </div>
+          <div>
+            <h3 class="cert-card-title">${escapeHtml(cert.title)}</h3>
+            <div class="cert-issuer-line"><strong>${escapeHtml(cert.issuer)}</strong>${viaHtml}</div>
+          </div>
+          <div class="cert-skill-tags">${buildSkillChips(cert.skills)}</div>
+          <div class="cert-card-footer">
+            <span class="cert-detail-hint">Details →</span>
+            <a href="${escapeHtml(cert.credentialUrl)}" target="_blank" rel="noopener noreferrer" class="cert-verify-link" data-cert-external="true">
+              Verify ${buildVerifyIcon()}
+            </a>
+          </div>
+        </article>
+      `;
+    }
+
+    function buildTimelineCard(cert, index) {
+      const primaryCat = cert.categories[0];
+      const badgeClass = cert.tone === 'telemetry' ? 'status-badge telemetry' : 'status-badge';
+      const viaHtml =
+        cert.platform && cert.platform.toLowerCase() !== cert.issuer.toLowerCase()
+          ? ` <span class="cert-issuer-via">· via ${escapeHtml(cert.platform)}</span>`
+          : '';
+      const delay = Math.min(index * 40, 320);
+
+      return `
+        <div class="cert-timeline-item">
+          <article class="cert-card cert-timeline-card" data-cert-id="${escapeHtml(cert.id)}" tabindex="0" role="button" aria-label="Inspect certification: ${escapeHtml(cert.title)}" style="--cert-delay: ${delay}ms;">
+            <div class="cert-issuer-mark" data-tone="${escapeHtml(cert.tone)}" aria-hidden="true">${escapeHtml(cert.issuerMark)}</div>
+            <div class="cert-card-main">
+              <div class="cert-card-head-inline">
+                <span class="cert-date-pill">${escapeHtml(cert.date)}</span>
+                <span class="${badgeClass}">${escapeHtml(categoryLabelMap[primaryCat] || primaryCat)}</span>
+              </div>
+              <h3 class="cert-card-title">${escapeHtml(cert.title)}</h3>
+              <div class="cert-issuer-line"><strong>${escapeHtml(cert.issuer)}</strong>${viaHtml}</div>
+              <div class="cert-skill-tags" style="margin-top: 10px;">${buildSkillChips(cert.skills)}</div>
+            </div>
+            <div class="cert-card-actions">
+              <a href="${escapeHtml(cert.credentialUrl)}" target="_blank" rel="noopener noreferrer" class="cert-verify-link" data-cert-external="true">
+                Verify ${buildVerifyIcon()}
+              </a>
+              <span class="cert-detail-hint">Details →</span>
+            </div>
+          </article>
+        </div>
+      `;
+    }
+
+    function bindSpotlight(scope) {
+      if (prefersReducedMotion || !window.matchMedia('(pointer: fine)').matches) return;
+      scope.querySelectorAll('.cert-card').forEach((card) => {
+        card.addEventListener('pointermove', (e) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--mx', `${(e.clientX - rect.left).toFixed(1)}px`);
+          card.style.setProperty('--my', `${(e.clientY - rect.top).toFixed(1)}px`);
+        });
+      });
+    }
+
+    function render() {
+      const list = getFilteredCerts();
+      const hasActiveFilter = state.category !== 'all' || Boolean(state.skill) || Boolean(state.query.trim());
+
+      container.dataset.view = state.view;
+
+      if (resultsCount) {
+        const parts = [`Showing <strong>${list.length}</strong> of <strong>${CERTIFICATIONS_DATA.length}</strong> certifications`];
+        if (state.skill) parts.push(`· Skill: <strong>${escapeHtml(state.skill)}</strong>`);
+        resultsCount.innerHTML = parts.join(' ');
+      }
+      if (resetBtn) resetBtn.hidden = !hasActiveFilter;
+      if (searchClear) searchClear.hidden = !state.query.length;
+
+      if (!list.length) {
+        container.innerHTML = `
+          <div class="cert-empty-state">
+            <h3>No matching certifications</h3>
+            <p>Try clearing the search query or selecting a different skill or domain.</p>
+            <button type="button" class="btn btn-ghost" id="cert-empty-reset">Reset all filters</button>
+          </div>
+        `;
+        const emptyReset = document.getElementById('cert-empty-reset');
+        if (emptyReset) emptyReset.addEventListener('click', resetFilters);
+        return;
+      }
+
+      if (state.view === 'grid') {
+        container.innerHTML = list.map((cert, i) => buildGridCard(cert, i)).join('');
+      } else {
+        const groups = new Map();
+        list.forEach((cert) => {
+          if (!groups.has(cert.year)) groups.set(cert.year, []);
+          groups.get(cert.year).push(cert);
+        });
+        let runningIdx = 0;
+        container.innerHTML = Array.from(groups.entries())
+          .map(
+            ([year, items]) => `
+              <div class="cert-year-group">
+                <div class="cert-year-marker">
+                  <span class="cert-year-number">${year}</span>
+                  <span class="cert-year-count">${items.length} credential${items.length === 1 ? '' : 's'}</span>
+                </div>
+                <div class="cert-timeline-rail">
+                  ${items.map((cert) => buildTimelineCard(cert, runningIdx++)).join('')}
+                </div>
+              </div>
+            `
+          )
+          .join('');
+      }
+
+      bindSpotlight(container);
+    }
+
+    function resetFilters() {
+      state.category = 'all';
+      state.skill = null;
+      state.query = '';
+      if (searchInput) searchInput.value = '';
+      if (categoryBar) {
+        categoryBar.querySelectorAll('[data-cert-cat]').forEach((b) => {
+          b.classList.toggle('active', b.dataset.certCat === 'all');
+        });
+      }
+      syncSkillPillState();
+      render();
+    }
+
+    function openCertModal(certId) {
+      const cert = CERTIFICATIONS_DATA.find((c) => c.id === certId);
+      if (!cert || !certModal) return;
+
+      certLastFocus = document.activeElement;
+
+      if (certModalMark) {
+        certModalMark.textContent = cert.issuerMark;
+        certModalMark.dataset.tone = cert.tone;
+      }
+
+      if (certModalMeta) {
+        certModalMeta.innerHTML = [
+          ...cert.categories.map(
+            (id, idx) =>
+              `<span class="status-badge${idx === 0 && cert.tone === 'telemetry' ? ' telemetry' : ''}">${escapeHtml(categoryLabelMap[id] || id)}</span>`
+          ),
+          `<span class="status-badge">${escapeHtml(cert.date)}</span>`,
+        ].join('');
+      }
+
+      if (certModalTitle) certModalTitle.textContent = cert.title;
+
+      if (certModalIssuer) {
+        const via =
+          cert.platform && cert.platform.toLowerCase() !== cert.issuer.toLowerCase()
+            ? ` · Issued via ${escapeHtml(cert.platform)}`
+            : '';
+        certModalIssuer.innerHTML = `Issued by <strong>${escapeHtml(cert.issuer)}</strong>${via}`;
+      }
+
+      if (certModalFacts) {
+        const facts = [
+          { label: 'Issued Date', value: escapeHtml(cert.date) },
+          { label: 'Credential Platform', value: escapeHtml(cert.platform) },
+          { label: 'Source', value: 'LinkedIn Certifications' },
+        ];
+        if (cert.refId) {
+          facts.push({
+            label: 'Certificate Reference',
+            value: `<span class="cert-fact-value"><code style="font-family: var(--font-mono); font-size: 11.5px; color: var(--gold-bright);">${escapeHtml(cert.refId)}</code><button type="button" class="cert-copy-ref" id="cert-copy-ref-btn" data-ref="${escapeHtml(cert.refId)}">Copy</button></span>`,
+            raw: true,
+          });
+        } else {
+          facts.push({ label: 'Verification', value: 'Direct share URL available' });
+        }
+
+        certModalFacts.innerHTML = facts
+          .map(
+            (f) => `
+              <div class="cert-fact">
+                <small>${escapeHtml(f.label)}</small>
+                ${f.raw ? f.value : `<span>${f.value}</span>`}
+              </div>
+            `
+          )
+          .join('');
+
+        const refBtn = document.getElementById('cert-copy-ref-btn');
+        if (refBtn) {
+          refBtn.addEventListener('click', async () => {
+            const ref = refBtn.dataset.ref;
+            try {
+              await navigator.clipboard.writeText(ref);
+            } catch {
+              const temp = document.createElement('input');
+              temp.value = ref;
+              document.body.appendChild(temp);
+              temp.select();
+              document.execCommand('copy');
+              temp.remove();
+            }
+            showToast(`Copied reference: ${ref}`);
+          });
+        }
+      }
+
+      if (certModalBody) {
+        certModalBody.innerHTML = `
+          <div class="modal-section">
+            <h4>Associated Skills</h4>
+            <div class="cert-skill-tags" style="gap: 8px;">
+              ${cert.skills
+                .map(
+                  (skill) =>
+                    `<button type="button" class="cert-skill-tag${state.skill === skill ? ' is-matched' : ''}" data-modal-skill="${escapeHtml(skill)}">${escapeHtml(skill)}</button>`
+                )
+                .join('')}
+            </div>
+          </div>
+          <div class="modal-section">
+            <h4>Credential Details</h4>
+            <p class="cert-modal-note">
+              This credential was verified and imported directly from Hirushi Adikari's LinkedIn Licenses &amp; Certifications profile. Use the button below to view the official issuer record.
+            </p>
+          </div>
+        `;
+
+        certModalBody.querySelectorAll('[data-modal-skill]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.skill = btn.dataset.modalSkill;
+            syncSkillPillState();
+            closeCertModal();
+            render();
+            const sec = document.getElementById('certifications');
+            if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+        });
+      }
+
+      if (certModalActions) {
+        certModalActions.innerHTML = `
+          <a class="btn btn-primary" href="${escapeHtml(cert.credentialUrl)}" target="_blank" rel="noopener noreferrer">
+            Open Official Credential
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="${escapeHtml(PROFILE_LINKS.linkedinCertifications)}" target="_blank" rel="noopener noreferrer">View on LinkedIn</a>
+          <button class="btn btn-ghost" type="button" id="cert-modal-close-secondary">Close</button>
+        `;
+        const secondary = document.getElementById('cert-modal-close-secondary');
+        if (secondary) secondary.addEventListener('click', closeCertModal);
+      }
+
+      certModal.classList.add('open');
+      certModal.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('modal-open');
+      if (certModalClose) certModalClose.focus();
+    }
+
+    function closeCertModal() {
+      if (!certModal || !certModal.classList.contains('open')) return;
+      certModal.classList.remove('open');
+      certModal.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('modal-open');
+      if (certLastFocus && typeof certLastFocus.focus === 'function') {
+        certLastFocus.focus();
+      }
+    }
+
+    /* Delegated events on certification cards */
+    container.addEventListener('click', (e) => {
+      if (e.target.closest('[data-cert-external]')) return;
+
+      const skillBtn = e.target.closest('[data-card-skill]');
+      if (skillBtn) {
+        e.stopPropagation();
+        const skill = skillBtn.dataset.cardSkill;
+        state.skill = state.skill === skill ? null : skill;
+        syncSkillPillState();
+        render();
+        return;
+      }
+
+      const card = e.target.closest('[data-cert-id]');
+      if (card) openCertModal(card.dataset.certId);
+    });
+
+    container.addEventListener('keydown', (e) => {
+      if (e.target.closest('[data-cert-external]') || e.target.closest('[data-card-skill]')) return;
+      const card = e.target.closest('[data-cert-id]');
+      if (card && (e.key === 'Enter' || e.key === ' ')) {
+        e.preventDefault();
+        openCertModal(card.dataset.certId);
+      }
+    });
+
+    if (searchInput) {
+      searchInput.addEventListener('input', () => {
+        state.query = searchInput.value;
+        render();
+      });
+    }
+
+    if (searchClear) {
+      searchClear.addEventListener('click', () => {
+        state.query = '';
+        if (searchInput) {
+          searchInput.value = '';
+          searchInput.focus();
+        }
+        render();
+      });
+    }
+
+    if (sortToggle) {
+      sortToggle.addEventListener('click', () => {
+        state.sort = state.sort === 'newest' ? 'oldest' : 'newest';
+        if (sortLabel) sortLabel.textContent = state.sort === 'newest' ? 'Newest' : 'Oldest';
+        render();
+      });
+    }
+
+    viewButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const nextView = btn.dataset.view;
+        if (nextView === state.view) return;
+        state.view = nextView;
+        viewButtons.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-pressed', String(active));
+        });
+        render();
+      });
+    });
+
+    if (resetBtn) resetBtn.addEventListener('click', resetFilters);
+    if (certModalClose) certModalClose.addEventListener('click', closeCertModal);
+    if (certModal) {
+      certModal.addEventListener('click', (e) => {
+        if (e.target === certModal) closeCertModal();
+      });
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeCertModal();
+    });
+
+    render();
+  })();
 })();
